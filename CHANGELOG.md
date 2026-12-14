@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.9
+
+### Fixed
+
+- **The plugin was refused by DSH 0.3.0-rc.1 and silently skipped.** Every DSH range in the
+  manifest stopped at `<0.3.0-0`, so `evaluatePluginCompatibility()` returned the five
+  `@deepseek-ai/dsh-*` peer requirements unmet, the bundle was filed under `skippedBundles`,
+  and the launcher printed one line to stderr while the UI showed nothing. The plugin's code was
+  not the problem: replayed against the shipping 0.3.0-rc.1 packages it registers all 33 tools,
+  its prompt section (order 570), its `/dsh-git-connector/api` prefix route, and its
+  `plugins.item` slot, and its client bundle resolves every `require()` from the 0.3.0-rc.1
+  module table. The ranges now stop at `<0.4.0-0`, in `peerDependencies` and in
+  `dsh.engines.dsh` alike.
+
+  Both places had to move together. `unmetRequirements()` reads **top-level** `engines.dsh`
+  first and, when it is present, ignores `peerDependencies` entirely — so promoting the nested
+  `dsh.engines.dsh` value to the top level without widening it would have turned five checked
+  peers into one unsatisfiable range and kept the plugin refused. Verified with the host's own
+  predicate: the manifest as shipped returns `incompatible-version`, the widened one returns
+  `undefined`.
+- **The warning colours never reached the host's theme scale.** `lib/client.js` asked for
+  `--dsw-alias-state-warning-primary`, which no DSH release defines; the token is
+  `--dsw-alias-state-warn-primary`. The `#f5a623` fallback kept the two rules visible, so the
+  only loss was the theme's own amber in light/dark switches.
+
+### Changed
+
+- **A missing `@deepseek-ai/dsh-tools` now says so.** `lib/tools.js` resolves that module at
+  activation time through the host loader, because a profile install carries no dependency tree.
+  If the resolution fails, Cordis records the error inside the effect setup and nothing else
+  happens: all 33 tools disappear and the plugin looks half-loaded. The failure and a
+  `defineTool`-less export are both reported through `ctx.logger` before rethrowing.
+
 ## 0.1.8
 
 ### Fixed
