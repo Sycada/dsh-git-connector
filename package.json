@@ -1,6 +1,6 @@
 {
   "name": "dsh-git-connector",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Git repository connector for DeepSeek Harness: name-addressed repo profiles, work-copy operations (clone/fetch/pull/push/commit), forge API tools (Gitea/Forgejo/GitHub), keys kept in the DSH credential center, and per-repo safety flags (TLS bypass, overwrite, force-push).",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,8 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.1 <0.4.0-0"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
@@ -52,9 +53,6 @@
     },
     "client": {
       "platform": "web"
-    },
-    "engines": {
-      "dsh": ">=0.2.0-rc.1 <0.4.0-0"
     }
   },
   "repository": {

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.10
+
+### Fixed
+
+- **The DSH version range now lives where DSH reads it.** `unmetRequirements()` reads
+  top-level `engines.dsh` and, when it is present, ignores `peerDependencies`; the previous
+  release widened both copies but left the range nested under `dsh.engines.dsh`, which the
+  host never reads. Compatibility therefore still depended on the five widened
+  `@deepseek-ai/dsh-*` peers, and surfaces that read only the engine field (or cached the
+  0.1.8 manifest whose range stopped at `<0.3.0-0`) kept reporting the plugin as
+  incompatible with DSH 0.3.0-rc.2. The range is now declared once at top-level
+  `engines.dsh` (`>=0.2.0-rc.1 <0.4.0-0`); the widened peer ranges remain.
+
+  Verified with the host's own `evaluatePluginCompatibility()`: the new manifest returns
+  `undefined` on DSH 0.3.0-rc.2, while the 0.1.8 manifest still returns
+  `incompatible-version`.
+
 ## 0.1.9
 
 ### Fixed
