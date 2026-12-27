@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.1.11
+
+### Fixed
+
+- **DSH 0.4.0-rc.1 refused and skipped the plugin.** Every DSH range in the
+  manifest stopped at `<0.4.0-0`, so the shipped `evaluatePluginCompatibility()`
+  returned `engines.dsh` unmet on 0.4.0-rc.1 and the bundle was not admitted.
+  The top-level `engines.dsh` range and the five `@deepseek-ai/dsh-*` peer ranges
+  now stop at `<0.5.0-0` (`>=0.2.0-rc.1 <0.5.0-0`).
+
+  Compatibility was rechecked against the installed 0.4.0-rc.1 packages. The
+  upgrade guides after the last verified release (v0.3.0-rc.2 through
+  v0.4.0-alpha.3) change no surface this plugin uses: `defineTool` /
+  `ctx.tools.register`, `ctx.systemPrompt.section`,
+  `ctx.webServer.register({ kind: 'prefix' })`, the credentials
+  `resolve`/`set`/`unset` methods read through `ctx.get("credentials")`, and the
+  client's `ctx.slots.inject("plugins.item")` / `register` plus
+  `locale.register` are unchanged. This build's live slot list still declares
+  `plugins.item` as a root list slot with `id`/`order`/`label`, and the client
+  bundle's `require()`s (`react`, `@deepseek-ai/dsh-client-ui-primitives`) still
+  resolve.
+
+  Verified against the shipped packages: the old manifest returns unmet
+  `engines.dsh` under the real `evaluatePluginCompatibility()` on 0.4.0-rc.1
+  while the widened manifest returns no issue; `dev-assets/smoke-test.cjs`
+  passes all 57 checks with the schema compilers extracted from this build's
+  `app.asar`; a host replay of `apply()` registers all 33 tools, the prompt
+  section (order 570) and the `/dsh-git-connector/api` prefix route, and
+  disposes cleanly; a client replay registers the `plugins.item` entry and both
+  zh/en dictionaries. The README prerequisite rows now state the same range.
+
 ## 0.1.10
 
 ### Fixed
