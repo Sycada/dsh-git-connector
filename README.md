@@ -57,7 +57,7 @@ git --version
 
 两种方式指定，**任选其一**：
 
-1. **配置页**（推荐，随时可改）：设置 → Plugins → Git Connector → **Git 可执行文件路径**
+1. **配置页**（推荐，随时可改）：设置 → 插件 → 已安装 → Git Connector → 设置 → **Git 可执行文件路径**
 2. **profile 配置**：`cordis.patch.yml` 里的 `gitPath`
 
 ```yaml
@@ -97,7 +97,7 @@ git_provider_add { name: "my-gitea", kind: "gitea", baseUrl: "https://git.exampl
 
 ### 2. 保存密钥
 
-打开 **设置 → Plugins → Git Connector**，在托管那一行粘贴 token，点击**保存密钥**。
+打开 **设置 → 插件 → 已安装 → Git Connector → 设置**，在托管那一行粘贴 token，点击**保存密钥**。
 也可以直接写入 `~/.dsh/.credentials.yaml`，或使用同名环境变量。
 
 验证：

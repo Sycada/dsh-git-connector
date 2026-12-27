@@ -59,7 +59,7 @@ git --version
 
 Pick either method:
 
-1. **Settings page** (recommended, changeable at runtime): Settings -> Plugins -> Git Connector ->
+1. **Settings page** (recommended, changeable at runtime): Settings -> Plugins -> Installed -> Git Connector -> Settings ->
    **Git executable path**
 2. **Profile config**: `gitPath` in `cordis.patch.yml`
 
@@ -101,7 +101,7 @@ The credential reference `DSH_GIT_CONNECTOR_MY_GITEA_TOKEN` is derived automatic
 
 ### 2. Store the key
 
-Open **Settings -> Plugins -> Git Connector**, paste the token on the provider row and press
+Open **Settings -> Plugins -> Installed -> Git Connector -> Settings**, paste the token on the provider row and press
 **Save key**. You may also write `~/.dsh/.credentials.yaml` directly or use an environment
 variable of the same name.
 

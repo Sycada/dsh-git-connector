@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.12
+
+### Fixed
+
+- **The installed bundle's Settings page was empty on DSH 0.4.0-rc.1.** The
+  client registered the card only in `plugins.item`, which this release
+  documents as the list of official plugins; a bundle's own configuration is
+  rendered from `plugins.bundle.config` on the bundle page and
+  `plugins.row.config` on the row page. The bundle page's default Settings tab
+  therefore showed no Git Connector form. The card is now registered in both
+  keyed slots (`dsh-git-connector` and `dsh-git-connector#dsh-git-connector`,
+  the package name and its `cordis.patch.yml` row id), and the old
+  `plugins.item` registration is removed so the plugin is not listed as a
+  built-in settings page.
+
+  Verified against the 0.4.0-rc.1 Plugin Manager: both keyed slots declare the
+  same `{ view, form? }` owner props the card consumes, and a client replay
+  registers both seats and disposes them cleanly. README navigation paths now
+  point to Settings -> Plugins -> Installed -> Git Connector -> Settings.
+
 ## 0.1.11
 
 ### Fixed
